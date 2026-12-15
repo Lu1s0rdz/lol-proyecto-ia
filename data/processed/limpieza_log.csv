@@ -1,0 +1,13 @@
+tabla,regla,antes,despues,eliminadas,marcadas
+items,"rellenar nombres vacíos ([2008, 3097, 226660, 772139, 772140])",868,868,0,5
+partidas,MatchTbl con fila en TeamMatchTbl,77135,77135,0,0
+partidas,quitar remakes (GameDuration < 300 s),77135,76223,912,0
+partidas,quitar partidas sin ganador único,76223,76219,4,0
+partidas,quitar temporada 15 (parches 15.x),76219,76081,138,0
+jugadores,SummonerMatch con fila en MatchStats,112688,112688,0,0
+jugadores,solo partidas válidas,112688,111275,1413,0
+jugadores,lado identificable por campeón,111275,111275,0,0
+jugadores,Win coincide con el ganador de TeamMatchTbl,111275,111275,0,0
+jugadores,quitar Lane = UNKNOWN,111275,111274,1,0
+jugadores,marcar PosibleAFK (oro/min < 200 o daño < 1000 en > 15 min),111274,111274,0,13
+timeline,solo jugadores válidos (quita huérfanos y partidas excluidas),3195293,3182891,12402,0
