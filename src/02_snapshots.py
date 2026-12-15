@@ -7,7 +7,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-PROC = Path("../data/processed") if Path("../data/processed").exists() else Path("data/processed")
+# Busca la carpeta principal del proyecto (la que contiene data/)
+RAIZ = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "data").is_dir())
+PROC = RAIZ / "data" / "processed"
 CORTES = [5, 10, 15]
 LAG = 3                                   # minutos hacia atrás para medir la racha
 MINUTOS = sorted(set(CORTES) | {k - LAG for k in CORTES})

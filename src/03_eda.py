@@ -9,9 +9,11 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 
-BASE = Path("..") if Path("../data/processed").exists() else Path(".")
-PROC, FIG = BASE / "data" / "processed", BASE / "figures"
-FIG.mkdir(exist_ok=True)
+# Busca la carpeta principal del proyecto (la que contiene data/)
+RAIZ = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "data").is_dir())
+PROC = RAIZ / "data" / "processed"
+FIG = RAIZ / "docs" / "figures" if (RAIZ / "docs").is_dir() else RAIZ / "figures"
+FIG.mkdir(parents=True, exist_ok=True)
 
 # Colores y estilo de las gráficas
 AZUL, NARANJA, AQUA, AMARILLO, MAGENTA = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"

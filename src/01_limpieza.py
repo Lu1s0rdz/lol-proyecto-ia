@@ -10,9 +10,11 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 from sklearn.model_selection import train_test_split, GroupShuffleSplit, GroupKFold
 
-RAW = Path("../data") if Path("../data/MatchTbl.csv").exists() else Path("data")
-OUT = RAW / "processed"
-OUT.mkdir(exist_ok=True)
+# Busca la carpeta principal del proyecto (la que contiene data/)
+RAIZ = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "data").is_dir())
+RAW = RAIZ / "data" / "raw" if (RAIZ / "data" / "raw" / "MatchTbl.csv").exists() else RAIZ / "data"
+OUT = RAIZ / "data" / "processed"
+OUT.mkdir(parents=True, exist_ok=True)
 
 SEED = 42
 TEST_SIZE = 0.20
