@@ -1,0 +1,16 @@
+pregunta,prueba,estadístico,p_valor,efecto,n
+Victoria lado azul vs 50 %,binomial exacta,28436/60864,"< 0,001",46.7% (IC95 46.3%–47.1%),60864
+Victoria azul depende del rango,χ² independencia,"χ²=3.1, gl=5",0.686,V de Cramér = 0.007,60864
+Ventaja de oro ↔ victoria (min 5),punto-biserial,r=0.311,"< 0,001",r = 0.311,60863
+Momentum de oro (últimos 3 min) ↔ victoria (min 5),punto-biserial,r=0.292,"< 0,001",r = 0.292,60863
+Fuerza del draft ↔ victoria,punto-biserial,r=0.070,"< 0,001",r = 0.070,60863
+Ventaja de oro ↔ victoria (min 10),punto-biserial,r=0.450,"< 0,001",r = 0.450,60645
+Momentum de oro (últimos 3 min) ↔ victoria (min 10),punto-biserial,r=0.333,"< 0,001",r = 0.333,60645
+Ventaja de oro ↔ victoria (min 15),punto-biserial,r=0.563,"< 0,001",r = 0.563,60422
+Momentum de oro (últimos 3 min) ↔ victoria (min 15),punto-biserial,r=0.457,"< 0,001",r = 0.457,60422
+Gana quien lidera en oro (min 15),binomial vs 50 %,45258/60414,"< 0,001",74.9% (IC95 74.6%–75.3%),60414
+Gana quien lidera en torres (min 15),binomial vs 50 %,32278/43372,"< 0,001",74.4% (IC95 74.0%–74.8%),43372
+Gana quien lidera en kills (min 15),binomial vs 50 %,42465/57190,"< 0,001",74.3% (IC95 73.9%–74.6%),57190
+Gana quien lidera en dragones (min 15),binomial vs 50 %,31794/45864,"< 0,001",69.3% (IC95 68.9%–69.7%),45864
+Gana quien lidera en larvas (voidgrubs) (min 15),binomial vs 50 %,33578/60286,"< 0,001",55.7% (IC95 55.3%–56.1%),60286
+Oro/min difiere entre roles,Kruskal-Wallis,"H=40944, gl=4","< 0,001",ε² = 0.460,88927
