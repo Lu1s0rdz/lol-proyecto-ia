@@ -1,4 +1,4 @@
-# Diccionario de datos (Hito 1, verificado)
+# Diccionario de datos (Hitos 1–2, verificado)
 
 Generado a partir de `players_clean.parquet` y `matches_clean.parquet`, producidos en Colab con los scripts de Michelle sin modificar (`origin/main` @ `f708bba`). Los tipos, rangos y conteos son los observados. Las descripciones marcadas con (?) son inferidas por el nombre de la columna y deben confirmarse con Michelle o con la fuente del dataset de Kaggle.
 
@@ -20,8 +20,8 @@ Una fila por jugador-partida.
 
 | Columna | Tipo | Descripción |
 |---|---|---|
-| SummonerMatchId | int64 | ID único de la fila (clave primaria). |
-| SummonerFk | int64 | ID del invocador, de 1 a 1132. **Es la unidad para el clustering.** |
+| SummonerMatchId | int64 | ID único de la fila (clave primaria). **Unidad principal de clustering (jugador-partida)** para cruzar 1 a 1 con regresión. |
+| SummonerFk | int64 | ID del invocador, de 1 a 1132. Usado para el `split_jugador`, `fold_jugador` y el análisis complementario de consistencia por cuenta. |
 | MatchFk | object | ID de la partida, por ejemplo `EUW1_7984342599`. Une con `matches_clean.MatchId`. |
 | ChampionFk | int64 | ID del campeón jugado (173 distintos). |
 | ChampionName | object | Nombre del campeón. |
@@ -43,7 +43,7 @@ Una fila por jugador-partida.
 | CurrentMasteryPoints | int64 | Puntos de maestría con el campeón (0 a 15.6 M). |
 | GameDuration | int64 | Duración en **segundos**. |
 | GoldPerMin | float64 | `TotalGold / (GameDuration / 60)`. Rango 163–1029. |
-| PosibleAFK | bool | Oro por minuto < 200, o daño < 1000 con la partida de más de 15 min. Son 13 filas `True`. |
+| PosibleAFK | bool | Oro por minuto < 200, o daño < 1000 con la partida de más de 15 min. Son 13 filas `True` (todas en `split_jugador == 'train'`, 0 en `test`); se excluyen en clustering (`111,261` filas útiles). |
 | split | object | Split por **partida** (80/20 estratificado por `BlueWin`, semilla 42): train 88,938 y test 22,336 filas. |
 | split_jugador | object | Split por **invocador** (`GroupShuffleSplit`, 20 % test, semilla 42): train 89,052 y test 22,222 filas. |
 | fold_jugador | int64 | Fold 0–4 de `GroupKFold` por invocador. Un invocador siempre cae en el mismo fold. |
@@ -102,12 +102,21 @@ Sobre las 111,274 filas, antes de excluir `PosibleAFK`:
 
 ## Mapeo visual de `Lane` (solo para gráficas y reportes)
 
-La columna `Lane` **no se modifica** en los `.parquet`. El mapeo se aplica únicamente al etiquetar gráficas y reportes.
+La columna `Lane` **no se modifica** en los `.parquet`. Se unifica un solo formato de etiquetas visuales para gráficas, tablas y reportes de clustering:
 
-| Valor en `Lane` (original) | Etiqueta corta en gráficas | Nombre amigable |
-|---|---|---|
-| `TOP` | TOP | Top |
-| `JUNGLE` | JG | Jungle |
-| `MIDDLE` | MID | Mid |
-| `BOTTOM` | BOT | Bot |
-| `UTILITY` | SUP | Sup |
+| Valor en `Lane` (original) | Etiqueta en gráficas y tablas de reporte |
+|---|---|
+| `TOP` | Top |
+| `JUNGLE` | Jungle |
+| `MIDDLE` | Mid |
+| `BOTTOM` | Bot |
+| `UTILITY` | Sup |
+
+## Features de clustering (`src/lol_features.py`)
+
+Se calculan en memoria a partir de `players_clean.parquet` y `matches_clean.parquet` (sin modificar los `.parquet` originales), excluyendo `PosibleAFK == True` (111,261 filas: 89,039 `train`, 22,222 `test`):
+
+- Tasas por minuto (dividiendo entre `GameDuration / 60`): `GoldPerMin` (existente), `kills_min`, `deaths_min`, `assists_min`, `cs_min` (`MinionsKilled`), `vision_min` (`visionScore`), `dmg_dealt_min`, `dmg_taken_min`, `turret_takedowns_min` (`TurretDmgDealt`, conteo de torres).
+- Participación en kills: `kill_participation` (con regla `team_kills == 0 -> 0` y salvaguarda `clip(0, 1)`).
+- Excluidas explícitamente como entradas: `Win`, `GameDuration` crudo, `item1`–`item6`, rango (`RankFk`) y `SummonerFk`.
+- Filtro de colinealidad (`|r| > 0.85` en `train`): en `JUNGLE` se descarta `GoldPerMin` (`r = 0.858` con `kills_min`), quedando 9 features en Jungle y 10 en los demás roles.
